@@ -1,5 +1,5 @@
 import dbConnect from "../../utils/dbConnect";
-import Form from "../../models/Forms";
+
 import { NextApiRequest, NextApiResponse } from "next";
 
 export default async function handler( req: NextApiRequest, res: NextApiResponse) {
