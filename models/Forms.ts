@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document } from "mongoose";
 
 // Define the interface for TypeScript
 export interface IForm extends Document {
@@ -16,8 +16,10 @@ const FormSchema: Schema = new Schema(
     email: { type: String, required: true },
     message: { type: String, required: false },
   },
-  { collection: "Client db" } 
+  { collection: "client_forms" } 
 );
 
-// Export the model
-export default mongoose.models.Form || mongoose.model<IForm>('Form', FormSchema);
+// Export the model (reuse if already compiled)
+const Form = mongoose.models.Form || mongoose.model<IForm>("Form", FormSchema);
+
+export default Form;
